@@ -4,7 +4,7 @@
   "description": "Agent Swarm orchestration skills for OpenClaw",
   "author": "OpenClaw Swarm Contributors",
   "license": "MIT",
-  "homepage": "https://github.com/CheZen114/openclaw-swarm",
+  "homepage": "https://github.com/CHEZEN114/openclaw-swarm",
   "skills": [
     {
       "name": "swarm-orchestrator",

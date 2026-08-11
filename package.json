@@ -24,12 +24,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/CheZen114/openclaw-swarm.git"
+    "url": "https://github.com/CHEZEN114/openclaw-swarm.git"
   },
   "bugs": {
-    "url": "https://github.com/CheZen114/openclaw-swarm/issues"
+    "url": "https://github.com/CHEZEN114/openclaw-swarm/issues"
   },
-  "homepage": "https://github.com/CheZen114/openclaw-swarm#readme",
+  "homepage": "https://github.com/CHEZEN114/openclaw-swarm#readme",
   "files": [
     "skills/",
     "config/",

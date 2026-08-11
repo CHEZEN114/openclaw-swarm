@@ -35,13 +35,13 @@ User Task
 ### Option 1: One-line install (Linux / macOS)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/CheZen114/openclaw-swarm/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/CHEZEN114/openclaw-swarm/main/install.sh | bash
 ```
 
 ### Option 2: Manual clone + install
 
 ```bash
-git clone https://github.com/CheZen114/openclaw-swarm.git
+git clone https://github.com/CHEZEN114/openclaw-swarm.git
 cd openclaw-swarm
 
 # Linux / macOS
@@ -54,7 +54,7 @@ chmod +x install.sh && ./install.sh
 ### Option 3: OpenClaw Hub install (if supported)
 
 ```bash
-openclaw skill install github:CheZen114/openclaw-swarm
+openclaw skill install github:CHEZEN114/openclaw-swarm
 ```
 
 ## Prerequisites
