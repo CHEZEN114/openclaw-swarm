@@ -1,0 +1,43 @@
+{
+  "name": "openclaw-swarm",
+  "version": "1.0.0",
+  "description": "Agent Swarm orchestration skills for OpenClaw — task decomposition, parallel sub-agent dispatch, and result aggregation",
+  "main": "skills/kimi-swarm-bridge/bridge.js",
+  "scripts": {
+    "swarm": "node skills/kimi-swarm-bridge/bridge.js",
+    "test": "echo \"No tests yet. See examples/ for usage.\" && exit 0"
+  },
+  "keywords": [
+    "openclaw",
+    "agent-swarm",
+    "multi-agent",
+    "orchestrator",
+    "kimi",
+    "parallel-execution",
+    "task-decomposition",
+    "ai-agent"
+  ],
+  "author": "OpenClaw Swarm Contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CheZen114/openclaw-swarm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CheZen114/openclaw-swarm/issues"
+  },
+  "homepage": "https://github.com/CheZen114/openclaw-swarm#readme",
+  "files": [
+    "skills/",
+    "config/",
+    "examples/",
+    "manifest.json",
+    "install.sh",
+    "install.ps1",
+    "README.md",
+    "LICENSE"
+  ]
+}

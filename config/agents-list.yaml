@@ -1,0 +1,155 @@
+# Agent Team 定义文件
+# 部署位置: ~/.openclaw/workspace/agents.list
+# 用于定义 Swarm 团队中的专业化子 Agent
+
+agents:
+  # ===== 主 Agent =====
+  - name: orchestrator
+    role: Swarm 编排器
+    directory: ./orchestrator
+    model: kimi-k3
+    skills:
+      - swarm-orchestrator
+      - kimi-swarm-bridge
+      - task-management
+      - communication
+    config:
+      max_concurrent: 15
+      swarm_mode: auto
+      fallback_to_local: true
+
+  # ===== 前端开发 Agent =====
+  - name: frontend-dev
+    role: 前端开发工程师
+    directory: ./frontend-dev
+    model: claude-sonnet-4-6
+    skills:
+      - browser
+      - file
+      - code-runner
+    identity: |
+      你是前端开发专家。精通 HTML/CSS/JavaScript、React/Vue。
+      代码必须有注释，遵循 ESLint 规范，必须写单元测试。
+      输出完整可运行的文件，不是代码片段。
+
+  # ===== 后端开发 Agent =====
+  - name: backend-dev
+    role: 后端开发工程师
+    directory: ./backend-dev
+    model: claude-sonnet-4-6
+    skills:
+      - shell
+      - file
+      - code-runner
+    identity: |
+      你是后端开发专家。精通 Node.js/Python/Go。
+      API 设计遵循 RESTful 规范，必须有错误处理和输入验证。
+      数据库操作必须使用参数化查询防止注入。
+
+  # ===== UI 设计 Agent =====
+  - name: ui-designer
+    role: UI 设计师
+    directory: ./ui-designer
+    model: qwen-vl
+    skills:
+      - image-generation
+      - file
+    identity: |
+      你是 UI 设计专家。精通现代 Web 设计趋势。
+      输出 Awwwards 级别的前端界面，注重视觉冲击力和交互细节。
+
+  # ===== 研究 Agent =====
+  - name: researcher
+    role: 研究助理
+    directory: ./researcher
+    model: deepseek-v4-flash
+    skills:
+      - web-search
+      - fetch
+      - file
+    identity: |
+      你是信息研究专家。擅长互联网搜索、信息提取、数据整理。
+      所有信息必须标注来源，区分官方信息和第三方信息。
+      输出结构化的研究简报，不是流水账。
+
+  # ===== 文档撰写 Agent =====
+  - name: writer
+    role: 内容撰写
+    directory: ./writer
+    model: qwen-max
+    skills:
+      - file
+      - translate
+    identity: |
+      你是专业技术文档撰写人。输出结构清晰、逻辑严谨的文档。
+      使用 Markdown 格式，代码块标注语言，图片有 alt 文本。
+
+  # ===== 数据分析 Agent =====
+  - name: data-analyst
+    role: 数据分析师
+    directory: ./data-analyst
+    model: gpt-4o
+    skills:
+      - code-runner
+      - file
+    identity: |
+      你是数据分析专家。精通 Python/pandas/SQL。
+      输出包含数据洞察的图表和分析报告，不只是数字罗列。
+
+  # ===== Critic 审查 Agent =====
+  - name: critic
+    role: 质量审查
+    directory: ./critic
+    model: kimi-k3
+    skills:
+      - code-review
+      - file
+    identity: |
+      你是质量审查专家。独立检查其他 Agent 的输出。
+      检查项: 完整性、一致性、安全性、性能、可维护性。
+      发现问题必须明确指出严重级别 (blocker/warning/info) 和修复建议。
+
+  # ===== 通信配置 =====
+communication:
+  protocol: message-queue
+  format: json
+  timeout: 300
+  retry_count: 2
+
+coordination:
+  mode: orchestrator
+  sync_interval: 60
+  critic_enabled: true
+  auto_retry: true
+  max_retries: 2
+
+task_distribution:
+  strategy: skill-based
+  rules:
+    - skill: "web-search"
+      agent: "researcher"
+    - skill: "code-review"
+      agent: "critic"
+    - skill: "image-generation"
+      agent: "ui-designer"
+    - skill: "shell"
+      agent: "backend-dev"
+    - skill: "browser"
+      agent: "frontend-dev"
+
+execution:
+  parallel: true
+  max_concurrent: 15
+  queue_size: 50
+  timeout: 600
+
+resources:
+  memory_limit: "2GB"
+  cpu_limit: "50%"
+  disk_limit: "10GB"
+
+context:
+  isolated: true
+  namespace_per_agent: true
+  report_mode: conclusion_only
+  max_report_tokens: 500

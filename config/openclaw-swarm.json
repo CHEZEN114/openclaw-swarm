@@ -1,0 +1,57 @@
+{
+  "agents": {
+    "execution": {
+      "parallel": true,
+      "max_concurrent": 15,
+      "queue_size": 50,
+      "timeout": 600
+    },
+    "coordination": {
+      "mode": "orchestrator",
+      "critic_enabled": true,
+      "auto_retry": true,
+      "max_retries": 2
+    },
+    "context": {
+      "isolated": true,
+      "namespace_per_agent": true,
+      "report_mode": "conclusion_only",
+      "max_report_tokens": 500
+    },
+    "memory": {
+      "shared_layer": "sqlite",
+      "write_mode": "namespace_isolated",
+      "read_mode": "own_namespace_full_plus_shared_readonly",
+      "backend": "qmd",
+      "retrieval": "bm25+vector+rerank"
+    },
+    "model_routing": {
+      "orchestrator": "kimi-k3",
+      "sub_orchestrator": "deepseek-v4-flash",
+      "worker_simple": "gpt-4o-mini",
+      "worker_complex": "claude-sonnet-4-6",
+      "critic": "kimi-k3"
+    },
+    "swarm": {
+      "enabled": true,
+      "skill": "swarm-orchestrator",
+      "bridge": "kimi-swarm-bridge",
+      "activate_on_complexity": 3,
+      "activate_on_tool_calls": 5,
+      "max_subtasks": 15,
+      "auto_synthesize": true,
+      "fallback_to_local": true
+    }
+  },
+  "skills": {
+    "kimi-swarm-bridge": {
+      "api_key_env": "KIMI_API_KEY",
+      "model": "kimi-k3",
+      "base_url": "https://api.moonshot.cn/v1",
+      "max_subtasks": 15,
+      "execution_timeout": 600,
+      "auto_synthesize": true,
+      "redact_patterns": []
+    }
+  }
+}

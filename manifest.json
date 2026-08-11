@@ -1,0 +1,44 @@
+{
+  "name": "openclaw-swarm",
+  "version": "1.0.0",
+  "description": "Agent Swarm orchestration skills for OpenClaw",
+  "author": "OpenClaw Swarm Contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/CheZen114/openclaw-swarm",
+  "skills": [
+    {
+      "name": "swarm-orchestrator",
+      "path": "skills/swarm-orchestrator/",
+      "description": "Pure local task decomposition, parallel dispatch, and result aggregation",
+      "trigger_when": [
+        "task involves 3+ independent submodules",
+        "requires 5+ tool calls",
+        "user requests parallel or fast execution",
+        "website development, batch research, multi-document processing, code refactoring"
+      ]
+    },
+    {
+      "name": "kimi-swarm-bridge",
+      "path": "skills/kimi-swarm-bridge/",
+      "description": "Hybrid architecture: Kimi K3 API as Orchestrator + OpenClaw as Executor",
+      "trigger_when": [
+        "task complexity exceeds local orchestration capability",
+        "high-quality decomposition needed (PARL-trained intelligence)",
+        "user requests Kimi Agent Swarm-level performance",
+        "swarm-orchestrator self-check finds decomposition quality insufficient"
+      ],
+      "dependencies": {
+        "env": ["KIMI_API_KEY"],
+        "optional_env": ["KIMI_MODEL", "KIMI_BASE_URL", "OPENCLAW_GATEWAY_URL"]
+      }
+    }
+  ],
+  "config": {
+    "openclaw": "config/openclaw-swarm.json",
+    "agents": "config/agents-list.yaml"
+  },
+  "install": {
+    "script_unix": "install.sh",
+    "script_windows": "install.ps1"
+  }
+}
